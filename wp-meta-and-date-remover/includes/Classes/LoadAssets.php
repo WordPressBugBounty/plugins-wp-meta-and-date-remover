@@ -5,28 +5,26 @@ class LoadAssets
 {
     public function enqueueAssets()
     {
-            wp_enqueue_script('WPMDR-script-boot', WPMDR_URL . 'assets/js/start.js', array('jquery'), WPMDR_VERSION, true);
-            add_filter('script_loader_tag', function($tag, $handle) {
-                if ($handle === 'WPMDR-script-boot') {
-                    return str_replace('<script ', '<script type="module" ', $tag);
-                }
-                return $tag;
-            }, 10, 2);
-            wp_enqueue_style('WPMDR-global-styling', WPMDR_URL . 'assets/css/start.css', array(), WPMDR_VERSION);
+        $jsPath  = WPMDR_DIR . 'assets/js/start.js';
+        $cssPath = WPMDR_DIR . 'assets/css/start.css';
+        $jsVer   = file_exists( $jsPath ) ? (string) filemtime( $jsPath ) : WPMDR_VERSION;
+        $cssVer  = file_exists( $cssPath ) ? (string) filemtime( $cssPath ) : WPMDR_VERSION;
+
+        wp_enqueue_script( 'WPMDR-script-boot', WPMDR_URL . 'assets/js/start.js', array(), $jsVer, true );
+        add_filter( 'script_loader_tag', function ( $tag, $handle ) {
+            if ( $handle === 'WPMDR-script-boot' ) {
+                return str_replace( '<script ', '<script type="module" ', $tag );
+            }
+            return $tag;
+        }, 10, 2 );
+        wp_enqueue_style( 'WPMDR-global-styling', WPMDR_URL . 'assets/css/start.css', array(), $cssVer );
     }
 
-    public function dashboardScripts($yoastDatePreviewRemove)
+    /**
+     * @deprecated Legacy Yoast metabox DOM script replaced by native GutenbergSidebar panel.
+     */
+    public function dashboardScripts( $yoastDatePreviewRemove )
     {
-        if ($yoastDatePreviewRemove) {
-            wp_enqueue_style( 'WPMDR-yoast-date-preview-css',WPMDR_URL . 'assets/css/admin/yoast.css' );
-        }
-        wp_enqueue_script( 'WPMDR-yoast-date-preview-js', WPMDR_URL . 'assets/js/admin/yoast.js', [ 'jquery' ] );
-        wp_localize_script( 'WPMDR-yoast-date-preview-js', 'obj', [
-            'upgradeUrl'      => wpmdr_fs()->get_upgrade_url(),
-            'isPaying'        => !wpmdr_fs()->is_not_paying(),
-            'isYoastRemoveEnabled' => $yoastDatePreviewRemove
-        ] );
+        // Kept as a no-op shim for backward compatibility with external callers.
     }
-    
-
 }

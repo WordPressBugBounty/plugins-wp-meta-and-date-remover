@@ -3,17 +3,20 @@
 /**
  * Plugin Name: WP Meta and Date remover
  * Plugin URI: https://wordpress.org/plugins/wp-meta-and-date-remover/
- * Description: Remove meta and date information from posts and pages
+ * Description: Remove post dates, hide author names, and strip schema timestamps across classic themes, Block Themes (FSE), page builders, SEO plugins, and the REST API.
  * Author: Prasad Kirpekar
  * Author URI: https://profiles.wordpress.org/prasadkirpekar/
- * Version: 2.3.7
+ * Version: 3.0.0
+ * Text Domain: wp-meta-and-date-remover
+ * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 define( 'WPMDR_URL', plugin_dir_url( __FILE__ ) );
 define( 'WPMDR_DIR', plugin_dir_path( __FILE__ ) );
-define( 'WPMDR_VERSION', '2.3.7' );
+define( 'WPMDR_VERSION', '3.0.0' );
 if ( function_exists( 'wpmdr_fs' ) ) {
     wpmdr_fs()->set_basename( false, __FILE__ );
 } else {
@@ -53,27 +56,19 @@ if ( function_exists( 'wpmdr_fs' ) ) {
         // Signal that SDK was initiated.
         do_action( 'wpmdr_fs_loaded' );
     }
-    function wpmdr_uninstall_cleanup() {
-    }
-
-    add_action( 'after_uninstall', 'wpmdr_uninstall_cleanup' );
     class WPMDRMain {
         public function boot() {
             $this->loadClasses();
-            $this->registerShortCodes();
-            $this->ActivatePlugin();
+            \WPMDRMain\Classes\Activator::checkMigration();
+            if ( is_multisite() ) {
+                $netSettings = new \WPMDRMain\Classes\MultisiteNetworkSettings();
+                $netSettings->init();
+                // Apply forced network overrides before HookRegistrar reads wpmdr_settings.
+                $netSettings->maybeApplyNetworkSettings();
+            }
             $this->renderMenu();
-            $this->registerHooks();
-            $this->registerAjax();
-        }
-
-        public function registerHooks() {
             $hookRegistrar = new \WPMDRMain\Classes\HookRegistrar();
             $hookRegistrar->registerHooks( plugin_basename( __FILE__ ) );
-        }
-
-        public function registerAjax() {
-            $hookRegistrar = new \WPMDRMain\Classes\HookRegistrar();
             $hookRegistrar->registerAjax();
         }
 
@@ -86,8 +81,7 @@ if ( function_exists( 'wpmdr_fs' ) ) {
                 if ( !current_user_can( 'manage_options' ) ) {
                     return;
                 }
-                global $submenu;
-                $page = add_options_page(
+                add_options_page(
                     'WP Meta and Date Remover',
                     'WP Meta and Date Remover',
                     'manage_options',
@@ -97,43 +91,31 @@ if ( function_exists( 'wpmdr_fs' ) ) {
             } );
         }
 
-        public function addModuleToScript( $tag, $handle, $src ) {
-            if ( $handle === 'WPMDR-script-boot' ) {
-                $tag = '<script type="module" id="WPMDR-script-boot" src="' . esc_url( $src ) . '"></script>';
-            }
-            return $tag;
-        }
-
         public function renderAdminPage() {
             $loadAssets = new \WPMDRMain\Classes\LoadAssets();
             $loadAssets->enqueueAssets();
             $ajax_nonce = wp_create_nonce( 'wpmdr_ajax_nonce' );
+            $td = \WPMDRMain\Classes\ThemeDetector::getInstance();
             $WPMDR = apply_filters( 'WPMDR/admin_app_vars', array(
-                'assets_url'     => WPMDR_URL . 'assets/',
-                'ajaxurl'        => admin_url( 'admin-ajax.php' ),
-                'is_pro'         => !wpmdr_fs()->is_not_paying(),
-                'upgrade_url'    => wpmdr_fs()->get_upgrade_url(),
-                'account_url'    => wpmdr_fs()->get_account_url(),
-                'plugin_version' => WPMDR_VERSION,
-                'site_url'       => site_url(),
-                'is_free'        => $this->isFreePlugin(),
-                'nonce'          => $ajax_nonce,
+                'assets_url'             => WPMDR_URL . 'assets/',
+                'ajaxurl'                => admin_url( 'admin-ajax.php' ),
+                'is_pro'                 => !wpmdr_fs()->is_not_paying(),
+                'upgrade_url'            => wpmdr_fs()->get_upgrade_url(),
+                'account_url'            => wpmdr_fs()->get_account_url(),
+                'plugin_version'         => WPMDR_VERSION,
+                'site_url'               => site_url(),
+                'is_free'                => $this->isFreePlugin(),
+                'nonce'                  => $ajax_nonce,
+                'free_visual_rule_limit' => \WPMDRMain\Classes\CSSRemover::FREE_VISUAL_RULE_LIMIT,
+                'active_seo_plugins'     => $td->getActiveSeoPlugins(),
+                'active_cache_plugins'   => $td->getActiveCachePlugins(),
             ) );
             wp_localize_script( 'WPMDR-script-boot', 'WPMDRAdmin', $WPMDR );
-            echo '<div class="WPMDR-admin-page" id="WPWVT_app">
-                
-                <router-view></router-view>
-            </div>';
+            echo '<div id="wpmdr-app" class="wpmdr-admin-page"></div>';
         }
 
         public function isFreePlugin() {
             return true;
-        }
-
-        public function registerShortCodes() {
-        }
-
-        public function ActivatePlugin() {
         }
 
     }
@@ -145,30 +127,31 @@ if ( function_exists( 'wpmdr_fs' ) ) {
         return true;
     }
 
-    function enqueue_custom_script() {
-        // Only load inspector.js for logged-in administrators
+    function wpmdr_enqueue_picker_script() {
+        // Load inspector.js only inside Visual Picker preview mode for administrators.
         if ( !current_user_can( 'manage_options' ) ) {
             return;
         }
+        if ( !isset( $_GET['wpmdr_picker'] ) || $_GET['wpmdr_picker'] !== '1' ) {
+            return;
+        }
+        $inspectorPath = WPMDR_DIR . 'assets/js/inspector.js';
+        $inspectorVer = ( file_exists( $inspectorPath ) ? (string) filemtime( $inspectorPath ) : WPMDR_VERSION );
         wp_enqueue_script(
-            'custom-script',
+            'wpmdr-inspector',
             WPMDR_URL . 'assets/js/inspector.js',
             array(),
-            '1.1',
+            $inspectorVer,
             true
         );
-        wp_localize_script( 'custom-script', 'wpdata', [
+        wp_localize_script( 'wpmdr-inspector', 'wpdata', [
             'object_id' => get_queried_object_id(),
             'site_url'  => site_url(),
         ] );
     }
 
-    add_action( 'wp_enqueue_scripts', 'enqueue_custom_script' );
+    add_action( 'wp_enqueue_scripts', 'wpmdr_enqueue_picker_script' );
     // Register activation hook
     register_activation_hook( __FILE__, array('\\WPMDRMain\\Classes\\Activator', 'activate') );
-    // Run migration/version checks early on all requests as an update fallback.
-    add_action( 'init', array('\\WPMDRMain\\Classes\\Activator', 'checkMigration'), 1 );
-    // Check for migration on admin_init (handles updates without reactivation)
-    add_action( 'admin_init', array('\\WPMDRMain\\Classes\\Activator', 'checkMigration') );
     ( new WPMDRMain() )->boot();
 }

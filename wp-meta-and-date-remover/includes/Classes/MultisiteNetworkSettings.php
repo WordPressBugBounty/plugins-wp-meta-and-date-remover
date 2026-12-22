@@ -16,6 +16,13 @@ class MultisiteNetworkSettings
     const OPTION_KEY   = 'wpmdr_network_settings';
     const OVERRIDE_KEY = 'wpmdr_network_override';  // Sites inherit but can override
     const FORCE_KEY    = 'wpmdr_network_force';     // Sites cannot override
+    const MANAGED_KEYS = array(
+        'removeByCSS',
+        'removeByPHP',
+        'removeDate',
+        'removeAuthor',
+        'removeFromHome',
+    );
 
     /**
      * Register hooks.
@@ -58,7 +65,7 @@ class MultisiteNetworkSettings
         $networkSettings = get_site_option(self::OPTION_KEY, array());
         $isOverride      = (bool) get_site_option(self::OVERRIDE_KEY, false);
         $isForced        = (bool) get_site_option(self::FORCE_KEY, false);
-        $defaults        = OptionsManager::getInstance()->getDefaultOptions();
+        $defaults        = OptionsManager::getInstance()->getFreshDefaults();
 
         $settings = wp_parse_args($networkSettings, $defaults);
 
@@ -144,16 +151,11 @@ class MultisiteNetworkSettings
         update_site_option(self::OVERRIDE_KEY, $isOverride);
         update_site_option(self::FORCE_KEY, $isForced);
 
-        $posted   = isset($_POST['settings']) && is_array($_POST['settings']) ? $_POST['settings'] : array();
-        $defaults = OptionsManager::getInstance()->getDefaultOptions();
-
-        $saved = array();
-        foreach ($defaults as $key => $default) {
-            if (is_bool($default)) {
-                $saved[$key] = isset($posted[$key]) ? true : false;
-            } else {
-                $saved[$key] = isset($posted[$key]) ? sanitize_text_field($posted[$key]) : $default;
-            }
+        $posted    = isset($_POST['settings']) && is_array($_POST['settings']) ? wp_unslash($_POST['settings']) : array();
+        $sanitized = OptionsManager::getInstance()->sanitizeSettings($posted);
+        $saved     = array();
+        foreach (self::MANAGED_KEYS as $key) {
+            $saved[$key] = $sanitized[$key];
         }
 
         update_site_option(self::OPTION_KEY, $saved);
@@ -180,19 +182,32 @@ class MultisiteNetworkSettings
         }
 
         $networkSettings = get_site_option(self::OPTION_KEY, array());
-        if (empty($networkSettings)) {
+        if (empty($networkSettings) || !is_array($networkSettings)) {
+            return;
+        }
+
+        // Only override network-managed keys so site-specific settings (visual rules, SEO, exclusions) are preserved.
+        $managedOverrides = array();
+        foreach (self::MANAGED_KEYS as $key) {
+            if (array_key_exists($key, $networkSettings)) {
+                $managedOverrides[$key] = (bool) $networkSettings[$key];
+            }
+        }
+        if (empty($managedOverrides)) {
             return;
         }
 
         if ($isForced) {
-            // Force: replace site settings entirely with network settings.
-            update_option('wpmdr_settings', $networkSettings);
+            add_filter('option_wpmdr_settings', function ($value) use ($managedOverrides) {
+                $base = is_array($value) ? $value : OptionsManager::getInstance()->getFreshDefaults();
+                return array_merge($base, $managedOverrides);
+            });
             return;
         }
 
-        // Override (not forced): set network defaults only if site has no settings yet.
+        // Override (not forced): seed defaults only if site has no settings yet.
         if (get_option('wpmdr_settings') === false) {
-            update_option('wpmdr_settings', $networkSettings);
+            update_option('wpmdr_settings', array_merge(OptionsManager::getInstance()->getFreshDefaults(), $managedOverrides));
         }
     }
 }

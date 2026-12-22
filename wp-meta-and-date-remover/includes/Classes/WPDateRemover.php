@@ -23,16 +23,18 @@ class WPDateRemover
 
     public static function isElementorActive(): bool
     {
-        $activePlugins = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
-        return in_array( 'elementor/elementor.php', $activePlugins, true )
-            || in_array( 'elementor-pro/elementor-pro.php', $activePlugins, true );
+        return PluginEnvironment::isAnyActive( [
+            'elementor/elementor.php',
+            'elementor-pro/elementor-pro.php',
+        ] );
     }
 
     public function __construct() {}
 
     public function additionalLinks( array $links ): array
     {
-        $setting_link = '<a href="../wp-admin/options-general.php?page=wp-meta-and-date-remover.php">Settings</a>';
+        $url          = esc_url( admin_url( 'options-general.php?page=wp-meta-and-date-remover.php' ) );
+        $setting_link = '<a href="' . $url . '">Settings</a>';
         array_unshift( $links, $setting_link );
         return $links;
     }

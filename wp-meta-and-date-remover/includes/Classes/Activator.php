@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
  * Handles plugin activation, default options setup,
  * and version migration from legacy option keys.
  *
- * @since 2.4.0
+ * @since 3.0.0
  */
 class Activator
 {
@@ -61,54 +61,7 @@ class Activator
             return; // Already has settings, don't overwrite
         }
 
-        $css = ".wp-block-post-author__name{display:none !important;}\n"
-             . ".wp-block-post-date{display:none !important;}\n"
-             . ".entry-meta {display:none !important;}\n"
-             . ".home .entry-meta { display: none; }\n"
-             . ".entry-footer {display:none !important;}\n"
-             . ".home .entry-footer { display: none; }";
-
-        $defaults = array(
-            'removeByCSS'                          => true,
-            'removeByPHP'                          => true,
-            'removeByPHPLegacy'                    => false,
-            'cssCode'                              => $css,
-            'removeDate'                           => true,
-            'removeAuthor'                         => true,
-            'targetPostTypes'                      => array('post'),
-            'targetPostAge'                        => 0,
-            'targetBasedOnPostAge'                 => false,
-            'individualPostDefault'                => true,
-            'individualPostOption'                 => false,
-            'removeFromHome'                       => true,
-            'excludedCategories'                   => array(),
-            'yoastSchemaRemoveDatePublished'       => false,
-            'yoastSchemaRemoveDateModified'        => false,
-            'rankMathSchemaRemoveArticleDatePublished' => false,
-            'rankMathSchemaRemoveArticleDateModified'  => false,
-            'rankMathSchemaRemoveOgDateUpdated'        => false,
-            'rankMathSchemaRemoveYaOVSUploadDate'      => false,
-            'showDebugLogs'                        => false,
-            'adminActivationNotice'                => true,
-            'visualRemoverCSS'                     => '',
-            'visualRemoverClassMap'                => array(),
-            // Page-type controls
-            'removeFromArchive'                    => false,
-            'removeFromCategory'                   => false,
-            'removeFromSearch'                     => false,
-            // SEOPress schema
-            'seopressSchemaRemoveDatePublished'    => false,
-            'seopressSchemaRemoveDateModified'     => false,
-            // All in One SEO schema
-            'aioseoSchemaRemoveDatePublished'      => false,
-            'aioseoSchemaRemoveDateModified'       => false,
-            // WooCommerce
-            'wooCommerceRemoveSchemaDate'           => false,
-            // REST API
-            'restApiRemoveDates'                   => false,
-        );
-
-        update_option('wpmdr_settings', $defaults);
+        update_option('wpmdr_settings', OptionsManager::getInstance()->getFreshDefaults());
     }
 
     /**
@@ -136,8 +89,8 @@ class Activator
             'wpmdr_rankmath_og_dateupdated',
             'wpmdr_rankmath_ya_ovs_upload_date',
             'wpmdr_debug_info',
-            'wpmdr_custom_hide',
         );
+        // NOTE: Intentionally keep 'wpmdr_custom_hide' untouched for legacy theme helper wpmdr_custom_hide().
 
         $hasLegacy = false;
         foreach ($legacyKeys as $key) {

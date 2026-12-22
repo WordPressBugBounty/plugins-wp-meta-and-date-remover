@@ -6,40 +6,34 @@ namespace WPMDRMain\Classes;
  * HookRegistrar
  *
  * Centralises all add_action / add_filter calls for the plugin.
- * Replaces the inline registerHooks() and registerAjax() methods that
- * previously lived in WPMDRMain (the bootstrap class in the main plugin file).
- *
  * Called once from WPMDRMain::boot().
  */
 class HookRegistrar {
     /**
      * Register all front-end, admin, and REST API hooks.
      *
-     * @param string $pluginBasename  Plugin basename from plugin_basename(__FILE__)
-     *                                in the main plugin file.
+     * @param string $pluginBasename  Plugin basename from plugin_basename(__FILE__).
      */
     public function registerHooks( string $pluginBasename ) : void {
         $om = OptionsManager::getInstance();
         $options = $om->getOptions();
-        // ── Individual-post meta box & block-editor sidebar ───────────────────
-        if ( $options['individualPostOption'] ) {
-            $ipm = IndividualPostManager::getInstance();
-            add_action( 'add_meta_boxes', [$ipm, 'addIndividualPostOptionCheckbox'] );
-            add_action( 'save_post', [$ipm, 'updateOptionToPost'] );
+        // ── Block-editor sidebar & Elementor per-post controls ────────────────
+        if ( !empty( $options['individualPostOption'] ) ) {
             if ( WPDateRemover::isElementorActive() ) {
                 new ThirdParty\Elementor();
             }
             $gutenbergSidebar = new GutenbergSidebar();
             $gutenbergSidebar->init();
         }
-        // ── Front-end CSS removal ─────────────────────────────────────────────
+        // ── Front-end CSS removal & Visual Picker rules (Free gets 1 rule) ────
         $cssRemover = CSSRemover::getInstance();
         $phpRemover = PHPRemover::getInstance();
         add_action( 'wp_head', function () use($phpRemover) {
             $phpRemover->removerFilter( 'css' );
         }, 10 );
+        add_action( 'wp_head', [$cssRemover, 'applyVisualRemoverCode'], 11 );
         // ── Front-end PHP removal ─────────────────────────────────────────────
-        if ( $options['removeByPHPLegacy'] ) {
+        if ( !empty( $options['removeByPHPLegacy'] ) ) {
             add_action( 'loop_start', function () use($phpRemover) {
                 $phpRemover->removerFilter( 'php' );
             }, 10 );
@@ -51,29 +45,32 @@ class HookRegistrar {
                 }, 10 );
             }
         }
+        // ── Block Theme (FSE) server-side removal (WP 5.8–6.9+ Block Bindings) ─
+        if ( !is_admin() ) {
+            add_filter(
+                'render_block_core/post-date',
+                [$phpRemover, 'filterRenderedBlock'],
+                10,
+                3
+            );
+            add_filter(
+                'render_block_core/post-author',
+                [$phpRemover, 'filterRenderedBlock'],
+                10,
+                3
+            );
+            add_filter(
+                'render_block_core/post-author-name',
+                [$phpRemover, 'filterRenderedBlock'],
+                10,
+                3
+            );
+        }
         // ── Plugin action links ───────────────────────────────────────────────
         $wpmdr = WPDateRemover::getInstance();
         add_filter( "plugin_action_links_{$pluginBasename}", [$wpmdr, 'additionalLinks'] );
-        // ── REST API date removal ─────────────────────────────────────────────
-        add_action( 'rest_api_init', function () use($om) {
-            $options = $om->getOptions();
-            if ( !empty( $options['restApiRemoveDates'] ) ) {
-                $ajaxCtrl = AjaxController::getInstance();
-                foreach ( $options['targetPostTypes'] as $postType ) {
-                    add_filter(
-                        "rest_prepare_{$postType}",
-                        [$ajaxCtrl, 'removeRestApiDates'],
-                        10,
-                        3
-                    );
-                }
-            }
-        } );
-        // ── Multisite network settings ────────────────────────────────────────
-        if ( is_multisite() ) {
-            $netSettings = new MultisiteNetworkSettings();
-            $netSettings->init();
-        }
+        // MultisiteNetworkSettings::init() & maybeApplyNetworkSettings() are invoked
+        // from WPMDRMain::boot() before registerHooks() so forced options apply early.
     }
 
     /**
@@ -81,13 +78,16 @@ class HookRegistrar {
      */
     public function registerAjax() : void {
         $ajax = AjaxController::getInstance();
-        // Register prefixed actions first to avoid collisions with generic names from other plugins.
         add_action( 'wp_ajax_wpmdr_load_options', [$ajax, 'loadOptions'] );
         add_action( 'wp_ajax_wpmdr_get_settings', [$ajax, 'getSettings'] );
         add_action( 'wp_ajax_wpmdr_update_settings', [$ajax, 'updateSettings'] );
         add_action( 'wp_ajax_wpmdr_dashboard_data', [$ajax, 'dashboardData'] );
         add_action( 'wp_ajax_wpmdr_export_settings', [$ajax, 'exportSettings'] );
         add_action( 'wp_ajax_wpmdr_import_settings', [$ajax, 'importSettings'] );
+        add_action( 'wp_ajax_wpmdr_verify_post', [$ajax, 'verifyPost'] );
+        add_action( 'wp_ajax_wpmdr_reset_settings', [$ajax, 'resetSettings'] );
+        add_action( 'wp_ajax_wpmdr_get_post_url', [$ajax, 'getPostUrl'] );
+        add_action( 'wp_ajax_wpmdr_search_content', [$ajax, 'searchContent'] );
         // Backward-compatible aliases for older builds.
         add_action( 'wp_ajax_load_options', [$ajax, 'loadOptions'] );
         add_action( 'wp_ajax_get_settings', [$ajax, 'getSettings'] );

@@ -7,33 +7,39 @@ if (!defined('ABSPATH')) {
 
 /**
  * Registers the Gutenberg (Block Editor) sidebar panel
- * for per-post WP Meta and Date Remover controls.
+ * for 3-state per-post WP Meta and Date Remover controls.
  */
 class GutenbergSidebar
 {
-    /**
-     * Initialize hooks.
-     */
     public function init()
     {
         add_action('init', array($this, 'registerMeta'));
         add_action('enqueue_block_editor_assets', array($this, 'enqueueAssets'));
     }
 
-    /**
-     * Register post meta for the REST API so the block editor can read/write it.
-     */
     public function registerMeta()
     {
-        $options = OptionsManager::getInstance()->getOptions();
-        $postTypes = isset($options['targetPostTypes']) ? $options['targetPostTypes'] : array('post');
+        $options   = OptionsManager::getInstance()->getOptions();
+        $postTypes = isset($options['targetPostTypes']) && is_array($options['targetPostTypes'])
+            ? $options['targetPostTypes']
+            : array('post');
 
         foreach ($postTypes as $postType) {
+            register_post_meta($postType, 'wpmdr_override_mode', array(
+                'show_in_rest'  => true,
+                'single'        => true,
+                'type'          => 'string',
+                'default'       => 'inherit',
+                'auth_callback' => function () {
+                    return current_user_can('edit_posts');
+                },
+            ));
+
             register_post_meta($postType, 'wpmdr_menu', array(
                 'show_in_rest'  => true,
                 'single'        => true,
                 'type'          => 'integer',
-                'default'       => $options['individualPostDefault'] ? 1 : 0,
+                'default'       => !empty($options['individualPostDefault']) ? 1 : 0,
                 'auth_callback' => function () {
                     return current_user_can('edit_posts');
                 },
@@ -44,9 +50,9 @@ class GutenbergSidebar
                     'schema' => array(
                         'type'       => 'object',
                         'properties' => array(
-                            'individualPostRemove'             => array('type' => 'integer'),
-                            'individualPostRemoveDate'         => array('type' => 'integer'),
-                            'individualPostRemoveAuthor'       => array('type' => 'integer'),
+                            'individualPostRemove'               => array('type' => 'integer'),
+                            'individualPostRemoveDate'           => array('type' => 'integer'),
+                            'individualPostRemoveAuthor'         => array('type' => 'integer'),
                             'individualPostYoastRemovePublished' => array('type' => 'integer'),
                             'individualPostYoastRemoveModified'  => array('type' => 'integer'),
                         ),
@@ -62,9 +68,6 @@ class GutenbergSidebar
         }
     }
 
-    /**
-     * Enqueue the sidebar panel script in the block editor.
-     */
     public function enqueueAssets()
     {
         global $post;
@@ -74,28 +77,39 @@ class GutenbergSidebar
         }
 
         $options = OptionsManager::getInstance()->getOptions();
-
-        // Only load if individual post option is enabled and post type is targeted.
-        if (!$options['individualPostOption']) {
+        if (empty($options['individualPostOption'])) {
             return;
         }
 
-        $targetTypes = isset($options['targetPostTypes']) ? $options['targetPostTypes'] : array('post');
+        $targetTypes = isset($options['targetPostTypes']) && is_array($options['targetPostTypes'])
+            ? $options['targetPostTypes']
+            : array('post');
         if (!in_array(get_post_type($post), $targetTypes, true)) {
             return;
         }
 
+        $scriptPath = WPMDR_DIR . 'assets/js/gutenberg-sidebar.js';
+        $scriptVer  = file_exists($scriptPath) ? (string) filemtime($scriptPath) : WPMDR_VERSION;
+
         wp_enqueue_script(
             'wpmdr-gutenberg-sidebar',
             WPMDR_URL . 'assets/js/gutenberg-sidebar.js',
-            array('wp-plugins', 'wp-edit-post', 'wp-components', 'wp-data', 'wp-element', 'wp-compose'),
-            WPMDR_VERSION,
+            array('wp-plugins', 'wp-edit-post', 'wp-components', 'wp-data', 'wp-element', 'wp-i18n'),
+            $scriptVer,
             true
         );
 
+        $activeSeo = ThemeDetector::getInstance()->getActiveSeoPlugins();
+        $pickerUrl = admin_url('options-general.php?page=wp-meta-and-date-remover.php#/visual-picker?post_id=' . intval($post->ID));
+
         wp_localize_script('wpmdr-gutenberg-sidebar', 'wpmdrGutenberg', array(
-            'isPro'    => !wpmdr_fs()->is_not_paying(),
-            'defaults' => IndividualPostManager::getInstance()->individualPostOptionDefaults(),
+            'isPro'            => !wpmdr_fs()->is_not_paying(),
+            'upgradeUrl'       => wpmdr_fs()->get_upgrade_url(),
+            'defaults'         => IndividualPostManager::getInstance()->individualPostOptionDefaults(),
+            'globalHideDate'   => !empty($options['removeDate']),
+            'globalHideAuthor' => !empty($options['removeAuthor']),
+            'activeSeoPlugins' => $activeSeo,
+            'pickerUrl'        => $pickerUrl,
         ));
     }
 }

@@ -5,9 +5,9 @@ namespace WPMDRMain\Classes;
 /**
  * IndividualPostManager
  *
- * Manages the per-post "WP Meta and Date Remover" meta-box, including
- * rendering, saving, Elementor page-settings sync, and providing default
- * values for the extended individual-post option array.
+ * Helper managing per-post override defaults, extended meta bootstrap,
+ * Elementor page-settings sync, and programmatic per-post API helpers.
+ * (Legacy Classic Editor meta box was removed in favor of GutenbergSidebar.)
  */
 class IndividualPostManager {
     private static $instance = null;
@@ -40,20 +40,6 @@ class IndividualPostManager {
     }
 
     /**
-     * Register the meta box for supported post types (Pro only).
-     * Hooked to add_meta_boxes.
-     */
-    public function addIndividualPostOptionCheckbox() : void {
-    }
-
-    /**
-     * Render the meta-box HTML for a single post.
-     * Hooked as the meta-box callback.
-     */
-    public function addOptionToPost() : void {
-    }
-
-    /**
      * Retrieve and—if missing—bootstrap the extended individual options for a post.
      *
      * @param int $postId
@@ -76,21 +62,12 @@ class IndividualPostManager {
     }
 
     /**
-     * Save the meta-box values when a post is saved.
-     * Hooked to save_post.
-     *
-     * @param int $postid
-     */
-    public function updateOptionToPost( int $postid ) : void {
-    }
-
-    /**
      * Sync the WPMDR individual options into Elementor page settings meta.
      *
      * @param int   $postid
      * @param array $data Extended options array.
      */
-    public function updateElementorOptionToPost( int $postid, array $data ) : void {
+    public function updateElementorOptionToPost( int $postid, array $data, string $mode = 'inherit' ) : void {
     }
 
     /**

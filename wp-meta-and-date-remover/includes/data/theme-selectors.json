@@ -1,0 +1,1986 @@
+{
+  "accelerate": {
+    "date": [
+      ".entry-date",
+      ".posted-on",
+      ".entry-meta .published",
+      ".entry-meta .updated"
+    ],
+    "author": [
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "ai-blog-plus": {
+    "date": [
+      ".ai-plus-date",
+      ".post-date"
+    ],
+    "author": [
+      ".ai-plus-author",
+      ".ai-plus-author-name"
+    ],
+    "container": [
+      ".ai-plus-single-meta",
+      ".entry-footer"
+    ]
+  },
+  "arkhe": {
+    "date": [
+      ".c-postTimes"
+    ],
+    "author": [
+      ".c-postAuthor",
+      ".c-postAuthor__name"
+    ],
+    "container": [
+      ".c-postMetas"
+    ]
+  },
+  "ashe": {
+    "date": [
+      ".post-date",
+      ".slider-date"
+    ],
+    "author": [
+      ".post-author"
+    ],
+    "container": [
+      ".post-footer",
+      ".post-meta"
+    ]
+  },
+  "astra": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".author-name",
+      ".posted-by"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "atelier-wp": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "avantis": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "bam": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta",
+      ".related-post-meta"
+    ]
+  },
+  "bard": {
+    "date": [
+      ".post-date"
+    ],
+    "author": [
+      ".post-author"
+    ],
+    "container": [
+      ".post-footer",
+      ".post-meta"
+    ]
+  },
+  "basin": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "blankslate": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".entry-meta .author"
+    ],
+    "container": [
+      ".entry-meta",
+      ".archive-meta"
+    ]
+  },
+  "blocksy": {
+    "date": [
+      ".ct-meta-element-date",
+      ".meta-date",
+      ".meta-updated-date",
+      "[data-date]"
+    ],
+    "author": [
+      ".ct-meta-element-author",
+      ".meta-author"
+    ],
+    "container": []
+  },
+  "blog-over": {
+    "date": [
+      ".blog-over-meta-date",
+      ".blog-over-date",
+      ".blog-over-trending-date",
+      ".pill-date"
+    ],
+    "author": [
+      ".blog-over-meta-author",
+      ".blog-over-author",
+      ".blog-over-author-name"
+    ],
+    "container": [
+      ".blog-over-missed-meta",
+      ".blog-over-single-meta",
+      ".blog-over-hero-meta",
+      ".blog-over-meta-info"
+    ]
+  },
+  "blog-over-news": {
+    "date": [
+      ".blog-over-meta-date",
+      ".blog-over-date",
+      ".blog-over-trending-date",
+      ".pill-date"
+    ],
+    "author": [
+      ".blog-over-meta-author",
+      ".blog-over-author",
+      ".blog-over-author-name"
+    ],
+    "container": [
+      ".blog-over-missed-meta",
+      ".blog-over-single-meta",
+      ".blog-over-hero-meta",
+      ".blog-over-meta-info"
+    ]
+  },
+  "blogarise": {
+    "date": [
+      ".bs-blog-date"
+    ],
+    "author": [
+      ".bs-author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "blogbrute": {
+    "date": [
+      ".bs-blog-date"
+    ],
+    "author": [
+      ".bs-author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "blogchrome": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".byline",
+      ".posts-author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "blogdash": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".posted-by",
+      ".post-author",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-footer"
+    ]
+  },
+  "blogdata": {
+    "date": [
+      ".bs-blog-date"
+    ],
+    "author": [
+      ".bs-author"
+    ],
+    "container": []
+  },
+  "blogfull": {
+    "date": [
+      ".bs-blog-date"
+    ],
+    "author": [
+      ".bs-author"
+    ],
+    "container": []
+  },
+  "blogger-mag": {
+    "date": [
+      ".post-date"
+    ],
+    "author": [],
+    "container": [
+      ".post-meta"
+    ]
+  },
+  "bloggers": {
+    "date": [
+      ".bs-blog-date"
+    ],
+    "author": [
+      ".bs-author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "bloghash": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".posted-by",
+      ".post-author",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-footer"
+    ]
+  },
+  "blogier": {
+    "date": [
+      ".bs-blog-date"
+    ],
+    "author": [
+      ".bs-author"
+    ],
+    "container": []
+  },
+  "blognewsportal": {
+    "date": [
+      ".nv-meta-date",
+      ".nv-date"
+    ],
+    "author": [
+      ".pn-post-author"
+    ],
+    "container": [
+      ".pn-article-meta",
+      ".pn-post-meta"
+    ]
+  },
+  "blogstep": {
+    "date": [
+      ".bs-blog-date"
+    ],
+    "author": [
+      ".bs-author"
+    ],
+    "container": []
+  },
+  "blogsy": {
+    "date": [
+      ".date-wrapper",
+      ".single-date-updated",
+      ".meta-wrapper .date",
+      ".single-hero-meta .date"
+    ],
+    "author": [
+      ".post-author-wrapper",
+      ".author-name",
+      ".author-meta"
+    ],
+    "container": [
+      ".meta-wrapper",
+      ".single-hero-meta"
+    ]
+  },
+  "blogsy-news": {
+    "date": [
+      ".date-wrapper"
+    ],
+    "author": [
+      ".author-name"
+    ],
+    "container": [
+      ".meta-wrapper",
+      ".single-hero-meta"
+    ]
+  },
+  "blogtimes": {
+    "date": [
+      ".bs-blog-date"
+    ],
+    "author": [
+      ".bs-author"
+    ],
+    "container": []
+  },
+  "blogus": {
+    "date": [
+      ".bs-blog-date"
+    ],
+    "author": [
+      ".bs-author"
+    ],
+    "container": []
+  },
+  "bosa": {
+    "date": [
+      ".posted-on",
+      ".entry-date"
+    ],
+    "author": [
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta",
+      ".footer-meta"
+    ]
+  },
+  "botiga": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".single-post-author",
+      ".author-link",
+      ".author-name",
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "bravada": {
+    "date": [],
+    "author": [
+      ".author-link",
+      ".author-text"
+    ],
+    "container": []
+  },
+  "breevia": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "castnews": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author",
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "centralnews": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author",
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "chromenews": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".byline",
+      ".posts-author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "circuitnews": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author"
+    ],
+    "container": []
+  },
+  "cl-classified": {
+    "date": [
+      ".post-meta .published",
+      ".post-meta .updated",
+      ".rtcl-listing-meta-data .updated"
+    ],
+    "author": [
+      ".rtcl-listing-meta-data .author"
+    ],
+    "container": [
+      ".post-meta",
+      ".rtcl-listing-meta-data"
+    ]
+  },
+  "classic-press-magazine": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "clear-blog": {
+    "date": [
+      ".post-date",
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".post-author",
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "cobalt-wp": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "colibri-wp": {
+    "date": [
+      ".post-date",
+      ".post-meta .date"
+    ],
+    "author": [],
+    "container": [
+      ".metadata-item",
+      ".post-meta"
+    ]
+  },
+  "colormag": {
+    "date": [],
+    "author": [
+      ".author-name"
+    ],
+    "container": []
+  },
+  "consulting": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "corpnews": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author",
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "covernews": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author"
+    ],
+    "container": []
+  },
+  "crio": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "customify": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline",
+      ".author_links"
+    ],
+    "container": [
+      ".meta-item"
+    ]
+  },
+  "dacnis": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "days-from-blog": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta",
+      ".article-meta",
+      ".article-meta-single"
+    ]
+  },
+  "digital-newspaper": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".author_name",
+      ".byline",
+      ".post-author"
+    ],
+    "container": [
+      ".post-meta",
+      ".entry-meta"
+    ]
+  },
+  "donovan": {
+    "date": [
+      ".entry-date",
+      ".meta-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".meta-author",
+      ".posted-by"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "echo-news": {
+    "date": [
+      ".entry-date",
+      ".post-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".post-author",
+      ".byline"
+    ],
+    "container": [
+      ".card-meta",
+      ".entry-meta"
+    ]
+  },
+  "elsewhere-magazine": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "envo-one": {
+    "date": [
+      ".posted-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".author-meta"
+    ],
+    "container": []
+  },
+  "envo-royal": {
+    "date": [
+      ".posted-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".author-meta"
+    ],
+    "container": []
+  },
+  "fairy": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "flash": {
+    "date": [
+      ".entry-date",
+      ".entry-meta .date",
+      ".entry-meta .published",
+      ".entry-meta .updated"
+    ],
+    "author": [
+      ".entry-author",
+      ".entry-meta .author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "flexify": {
+    "date": [
+      ".post_date"
+    ],
+    "author": [
+      ".author_link"
+    ],
+    "container": [
+      ".entry-footer",
+      ".post_footer",
+      ".post_footer_single",
+      ".post_meta_categories"
+    ]
+  },
+  "frankfurt-news": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".entry-meta .author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "free-press-newspaper": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "futurio": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".author-meta"
+    ],
+    "container": []
+  },
+  "futurio-storefront": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".author-meta"
+    ],
+    "container": []
+  },
+  "geekmag": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [],
+    "container": []
+  },
+  "generatepress": {
+    "date": [
+      ".entry-date",
+      ".posted-on",
+      ".updated-date"
+    ],
+    "author": [
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "go": {
+    "date": [
+      ".post-date"
+    ],
+    "author": [
+      ".post-author"
+    ],
+    "container": [
+      ".meta-wrapper"
+    ]
+  },
+  "graceful-news": {
+    "date": [
+      ".bl-date",
+      ".graceful-editors-pick-date",
+      ".graceful-trending-date",
+      ".trending-ticker-date"
+    ],
+    "author": [
+      ".bl-author",
+      ".graceful-editors-pick-author",
+      ".graceful-trending-author"
+    ],
+    "container": [
+      ".graceful-editors-pick-post-meta",
+      ".graceful-trending-post-meta"
+    ]
+  },
+  "graceful-pixel-blog": {
+    "date": [
+      ".bl-date",
+      ".trending-ticker-date"
+    ],
+    "author": [
+      ".bl-author"
+    ],
+    "container": []
+  },
+  "hemingway": {
+    "date": [
+      ".post-date"
+    ],
+    "author": [
+      ".post-author"
+    ],
+    "container": [
+      ".post-meta"
+    ]
+  },
+  "hestia": {
+    "date": [],
+    "author": [
+      ".author-name"
+    ],
+    "container": []
+  },
+  "highlight": {
+    "date": [
+      ".post-date",
+      ".post-meta .date"
+    ],
+    "author": [],
+    "container": [
+      ".post-meta"
+    ]
+  },
+  "highnews": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author"
+    ],
+    "container": []
+  },
+  "hitmag": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta",
+      ".slide-entry-meta"
+    ]
+  },
+  "hybridmag": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "inspiro": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".entry-author",
+      ".post-author"
+    ],
+    "container": [
+      ".entry-meta",
+      ".entry-footer"
+    ]
+  },
+  "iris-wp": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "kadence": {
+    "date": [
+      ".entry-date",
+      ".entry-meta .published",
+      ".entry-meta .updated",
+      ".posted-on"
+    ],
+    "author": [
+      ".posted-by",
+      ".entry-author",
+      ".entry-author-name",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "kale": {
+    "date": [
+      ".entry-date",
+      ".entry-meta .date",
+      ".entry-meta .updated"
+    ],
+    "author": [
+      ".entry-author",
+      ".author_name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "kopanews": {
+    "date": [
+      ".timestamp",
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "kubelio": {
+    "date": [
+      ".rt-post-meta-date"
+    ],
+    "author": [
+      ".rt-post-meta-author"
+    ],
+    "container": [
+      ".rt-post-meta",
+      ".rt-post-meta__item"
+    ]
+  },
+  "kubio": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "lightning": {
+    "date": [
+      ".entry-meta_updated",
+      ".entry-meta_items .published",
+      ".entry-meta_items .updated"
+    ],
+    "author": [
+      ".entry-meta_items_author"
+    ],
+    "container": [
+      ".entry-meta",
+      ".entry-meta_items"
+    ]
+  },
+  "listinghive": {
+    "date": [
+      ".post__date"
+    ],
+    "author": [
+      ".post__author"
+    ],
+    "container": []
+  },
+  "lovecraft": {
+    "date": [
+      ".post-date"
+    ],
+    "author": [
+      ".post-author"
+    ],
+    "container": [
+      ".post-meta"
+    ]
+  },
+  "lumora": {
+    "date": [
+      ".lumora-meta__date"
+    ],
+    "author": [
+      ".lumora-author",
+      ".lumora-meta__author"
+    ],
+    "container": []
+  },
+  "mesmerize": {
+    "date": [
+      ".post-date",
+      ".post-meta .date"
+    ],
+    "author": [],
+    "container": [
+      ".post-meta"
+    ]
+  },
+  "miles-wp": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "mindscape": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "minimalio": {
+    "date": [
+      ".entry-date",
+      ".post-card__date",
+      ".posted-on"
+    ],
+    "author": [
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta",
+      ".single-post__entry-meta",
+      ".entry-footer",
+      ".byline"
+    ]
+  },
+  "minimalistblog-stories": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "mistify": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "moremag": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author",
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "morenews": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author",
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "my-minimalist-blog": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "neve": {
+    "date": [],
+    "author": [
+      ".author-name",
+      ".nv-dynamic-author-meta"
+    ],
+    "container": [
+      ".nv-meta-list",
+      ".nv-dynamic-meta"
+    ]
+  },
+  "news-access": {
+    "date": [
+      ".entry-date",
+      ".post-date"
+    ],
+    "author": [
+      ".post-author"
+    ],
+    "container": [
+      ".post-meta",
+      ".entry-meta"
+    ]
+  },
+  "news-host": {
+    "date": [
+      ".mg-blog-date"
+    ],
+    "author": [],
+    "container": []
+  },
+  "news-magazine-x": {
+    "date": [
+      ".post-date"
+    ],
+    "author": [],
+    "container": []
+  },
+  "news-mart": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".entry-meta .author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "news-spark": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".entry-meta .author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "news-techno": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".entry-meta .author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "news-vexa": {
+    "date": [
+      ".nv-utility-date"
+    ],
+    "author": [
+      ".nv-post-author"
+    ],
+    "container": [
+      ".nv-article-meta",
+      ".nv-post-meta",
+      ".nv-home-hero-meta"
+    ]
+  },
+  "newsblogger": {
+    "date": [
+      ".spnc-date",
+      ".spnc-entry-meta .date",
+      ".entry-date"
+    ],
+    "author": [
+      ".spnc-author",
+      ".spnc-entry-meta .author"
+    ],
+    "container": [
+      ".spnc-entry-meta"
+    ]
+  },
+  "newscard": {
+    "date": [],
+    "author": [
+      ".by-author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "newscave": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author"
+    ],
+    "container": []
+  },
+  "newscell": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author",
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "newscircuit": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author"
+    ],
+    "container": []
+  },
+  "newscontrast": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author"
+    ],
+    "container": []
+  },
+  "newscrunch": {
+    "date": [
+      ".spnc-date",
+      ".spnc-entry-meta .date",
+      ".entry-date"
+    ],
+    "author": [
+      ".spnc-author",
+      ".spnc-entry-meta .author"
+    ],
+    "container": [
+      ".spnc-entry-meta"
+    ]
+  },
+  "newsexo": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".entry-meta .author",
+      ".post-author-area",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "newsflux": {
+    "date": [
+      ".mg-blog-date"
+    ],
+    "author": [],
+    "container": []
+  },
+  "newsgate": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author",
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "newsgo": {
+    "date": [
+      ".mg-blog-date"
+    ],
+    "author": [],
+    "container": []
+  },
+  "newsgoal": {
+    "date": [
+      ".mg-blog-date"
+    ],
+    "author": [],
+    "container": []
+  },
+  "newsmatic": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".author_name",
+      ".byline",
+      ".post-author"
+    ],
+    "container": [
+      ".post-meta",
+      ".entry-meta"
+    ]
+  },
+  "newspressgeek": {
+    "date": [
+      ".pf-time"
+    ],
+    "author": [
+      ".pf-author",
+      ".pf-author-name"
+    ],
+    "container": []
+  },
+  "newsreview": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author",
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "newstack": {
+    "date": [
+      ".mg-blog-date"
+    ],
+    "author": [],
+    "container": []
+  },
+  "newstwenty": {
+    "date": [
+      ".mg-blog-date"
+    ],
+    "author": [],
+    "container": []
+  },
+  "newsup": {
+    "date": [
+      ".mg-blog-date"
+    ],
+    "author": [],
+    "container": []
+  },
+  "nirvana": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "nisarg": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".entry-meta",
+      ".byline"
+    ]
+  },
+  "oceanly-green": {
+    "date": [
+      ".ol-card-date"
+    ],
+    "author": [],
+    "container": []
+  },
+  "oceanwp": {
+    "date": [
+      ".meta-date",
+      ".meta-mod-date",
+      ".blog-entry-date",
+      ".mega-post-date"
+    ],
+    "author": [
+      ".meta-author"
+    ],
+    "container": []
+  },
+  "one-newspaper": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".post-meta",
+      ".entry-meta"
+    ]
+  },
+  "onepress": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "online-clothing-store": {
+    "date": [
+      ".entry-date",
+      ".entry-meta-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".entry-meta-author",
+      ".byline",
+      ".entry-meta-byline"
+    ],
+    "container": [
+      ".entry-meta-item",
+      ".entry-meta-right",
+      ".entry-meta",
+      ".entry-meta-left"
+    ]
+  },
+  "online-newspaper": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".post-meta",
+      ".entry-meta"
+    ]
+  },
+  "orchid-store": {
+    "date": [
+      ".entry-date",
+      ".posted-date"
+    ],
+    "author": [
+      ".posted-by"
+    ],
+    "container": []
+  },
+  "page-builder-framework": {
+    "date": [
+      ".article-time"
+    ],
+    "author": [
+      ".article-author"
+    ],
+    "container": []
+  },
+  "parabola": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "peregrine": {
+    "date": [
+      ".post-date",
+      ".post-meta .date"
+    ],
+    "author": [],
+    "container": [
+      ".metadata-item",
+      ".post-meta"
+    ]
+  },
+  "phlox": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".entry-info .author",
+      ".entry-meta .author",
+      ".entry-author",
+      ".meta-author"
+    ],
+    "container": [
+      ".entry-info",
+      ".entry-meta"
+    ]
+  },
+  "polite-news": {
+    "date": [
+      ".ts-box-date",
+      ".entry-date",
+      ".posted-on",
+      ".ts-curated-date"
+    ],
+    "author": [
+      ".ts-meta-author",
+      ".byline",
+      ".ts-author-name",
+      ".ts-hero-author"
+    ],
+    "container": [
+      ".entry-meta",
+      ".ts-hero-meta",
+      ".ts-entry-footer",
+      ".entry-footer"
+    ]
+  },
+  "popularfx": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "prespa": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta",
+      ".entry-footer"
+    ]
+  },
+  "prespa-wellness": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta",
+      ".entry-footer"
+    ]
+  },
+  "qi": {
+    "date": [
+      ".entry-date",
+      ".qodef-e-info-date"
+    ],
+    "author": [
+      ".qodef-e-info-author",
+      ".qodef-e-info-author-link"
+    ],
+    "container": []
+  },
+  "raw-news": {
+    "date": [
+      ".post-date",
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".post-author",
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "responsive": {
+    "date": [
+      ".timestamp",
+      ".entry-date",
+      ".entry-updated",
+      ".post-meta .updated"
+    ],
+    "author": [],
+    "container": [
+      ".post-meta",
+      ".entry-meta"
+    ]
+  },
+  "reviewnews": {
+    "date": [
+      ".posts-date"
+    ],
+    "author": [
+      ".posts-author",
+      ".byline",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "rife-free": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".post-meta"
+    ]
+  },
+  "royal-elementor-kit": {
+    "date": [
+      ".post-date"
+    ],
+    "author": [
+      ".post-author"
+    ],
+    "container": [
+      ".post-footer",
+      ".post-meta"
+    ]
+  },
+  "rubik-news": {
+    "date": [
+      ".entry-date",
+      ".category-news-date",
+      ".featured-news-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline",
+      ".featured-news-author"
+    ],
+    "container": [
+      ".news-post-meta",
+      ".featured-news-meta",
+      ".entry-meta"
+    ]
+  },
+  "rufous": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "shapely": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [],
+    "container": [
+      ".entry-meta",
+      ".post-meta"
+    ]
+  },
+  "shopvane": {
+    "date": [
+      ".sv-meta__date"
+    ],
+    "author": [
+      ".sv-meta__author"
+    ],
+    "container": [
+      ".sv-single__meta"
+    ]
+  },
+  "shopwell": {
+    "date": [
+      ".meta-date",
+      ".entry-meta__date"
+    ],
+    "author": [
+      ".entry-meta__author"
+    ],
+    "container": [
+      ".entry-meta",
+      ".entry-meta__content"
+    ]
+  },
+  "silverstorm": {
+    "date": [
+      ".post-date",
+      ".post-meta .date"
+    ],
+    "author": [],
+    "container": [
+      ".metadata-item",
+      ".post-meta"
+    ]
+  },
+  "sinatra": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".posted-by",
+      ".post-author",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-footer"
+    ]
+  },
+  "solace": {
+    "date": [
+      ".the-date",
+      ".the-time",
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".box-info-author",
+      ".the-author",
+      ".author-name",
+      ".byline"
+    ],
+    "container": [
+      ".nv-meta-list",
+      ".entry-meta",
+      ".nv-dynamic-meta"
+    ]
+  },
+  "spacious": {
+    "date": [
+      ".entry-date",
+      ".entry-meta .published",
+      ".entry-meta .updated"
+    ],
+    "author": [
+      ".by-author",
+      ".author-name"
+    ],
+    "container": [
+      ".entry-meta",
+      ".entry-meta-bar"
+    ]
+  },
+  "spexo": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".post-meta-item"
+    ]
+  },
+  "storefront": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".post-author"
+    ],
+    "container": []
+  },
+  "sydney": {
+    "date": [
+      ".posted-on",
+      ".entry-date"
+    ],
+    "author": [
+      ".single-post-author",
+      ".author-link",
+      ".byline",
+      ".author-name"
+    ],
+    "container": []
+  },
+  "the8-shop-dark": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".post-meta"
+    ]
+  },
+  "total": {
+    "date": [
+      ".entry-date",
+      ".ht-blog-date"
+    ],
+    "author": [],
+    "container": [
+      ".ht-post-info",
+      ".entry-meta",
+      ".single-entry-meta"
+    ]
+  },
+  "travel-edition": {
+    "date": [
+      ".posted-on"
+    ],
+    "author": [
+      ".entry-meta .author"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "travel-monster": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".author-meta",
+      ".author-name",
+      ".posted-by"
+    ],
+    "container": [
+      ".entry-meta-pri",
+      ".entry-meta-sec",
+      ".error-entry-meta",
+      ".meta-common"
+    ]
+  },
+  "tutorstarter": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "twentyeleven": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "twentyfifteen": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline",
+      ".author-link"
+    ],
+    "container": [
+      ".entry-footer"
+    ]
+  },
+  "twentyfourteen": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".entry-meta",
+      ".byline"
+    ]
+  },
+  "twentynineteen": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-footer",
+      ".entry-meta"
+    ]
+  },
+  "twentyseventeen": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "twentysixteen": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline",
+      ".author-link"
+    ],
+    "container": [
+      ".entry-footer"
+    ]
+  },
+  "twentyten": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "twentythirteen": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".author-link"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "twentytwelve": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [
+      ".author-link"
+    ],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "twentytwenty": {
+    "date": [
+      ".post-date"
+    ],
+    "author": [
+      ".post-author"
+    ],
+    "container": [
+      ".post-meta",
+      ".post-meta-wrapper",
+      ".meta-wrapper"
+    ]
+  },
+  "twentytwentyone": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".byline",
+      ".author-link"
+    ],
+    "container": [
+      ".entry-footer"
+    ]
+  },
+  "vantage": {
+    "date": [
+      ".entry-date"
+    ],
+    "author": [],
+    "container": [
+      ".entry-meta"
+    ]
+  },
+  "vertice": {
+    "date": [],
+    "author": [],
+    "container": [
+      ".metadata-item"
+    ]
+  },
+  "virtue": {
+    "date": [
+      ".postdate",
+      ".postday",
+      ".recentpost-date"
+    ],
+    "author": [
+      ".postauthortop",
+      ".author-name",
+      ".byline"
+    ],
+    "container": [
+      ".postmeta"
+    ]
+  },
+  "woostify": {
+    "date": [
+      ".entry-date",
+      ".posted-on"
+    ],
+    "author": [
+      ".author-name",
+      ".post-meta-item .author"
+    ],
+    "container": [
+      ".post-meta-item",
+      ".entry-meta"
+    ]
+  },
+  "zakra": {
+    "date": [
+      ".entry-date",
+      ".zak-posted-on"
+    ],
+    "author": [
+      ".zak-byline"
+    ],
+    "container": [
+      ".zak-entry-meta"
+    ]
+  }
+}
