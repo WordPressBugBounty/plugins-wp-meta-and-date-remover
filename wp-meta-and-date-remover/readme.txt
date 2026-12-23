@@ -4,7 +4,7 @@ Tags: remove date, hide author, metadata, schema, byline
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,11 @@ Take total control of every template, post type, and data layer — **upgrade di
 * **Page Builders (auto-detected):** Elementor, Divi, and Beaver Builder.
 * **SEO & Structured Data Integrations (Pro):** Yoast SEO (Free & Premium), Rank Math, SEOPress, All in One SEO (AIOSEO), and WooCommerce.
 
+= More Free Zero-Bloat Plugins by the Same Author =
+
+* **[Image Pilot](https://wordpress.org/plugins/imagepilot/) — Safe Media Cleaner & Local Image Optimizer:** Reclaim gigabytes of wasted disk space safely with a 4-layer storage audit, protected Quarantine, 1-click rollback, duplicate detection, and local GD/Imagick optimization.
+* **[SSLKit](https://wordpress.org/plugins/wp-free-ssl/) — Lightweight SSL Health, Force HTTPS & Security Headers:** Verify certificate expiry, fix mixed content, enable safe HTTP security headers, or generate free Let's Encrypt SSL with a 4-layer live audit.
+
 == Installation ==
 
 1. In WordPress admin, go to **Plugins → Add New Plugin** and search for **WP Meta and Date Remover** (or upload the ZIP via **Upload Plugin**).
@@ -96,6 +101,10 @@ Version 3.0 replaces the duplicate legacy meta box with a native Block Editor si
 3. Visual Picker Studio with live site preview and per-rule Everywhere or This page scoping.
 
 == Changelog ==
+
+= 3.1.0 =
+* Improved admin dashboard navigation and UI polish.
+* Performance and compatibility refinements for WordPress admin.
 
 = 3.0.0 =
 * Major UI redesign built with Vue 3, Pinia, and scoped Tailwind CSS (removed Element Plus and bloated dependencies; admin bundle reduced by >80%).

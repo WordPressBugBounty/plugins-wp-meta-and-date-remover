@@ -88,6 +88,9 @@ class HookRegistrar {
         add_action( 'wp_ajax_wpmdr_reset_settings', [$ajax, 'resetSettings'] );
         add_action( 'wp_ajax_wpmdr_get_post_url', [$ajax, 'getPostUrl'] );
         add_action( 'wp_ajax_wpmdr_search_content', [$ajax, 'searchContent'] );
+        add_action( 'wp_ajax_wpmdr_install_sibling', [CrossPromo::class, 'ajaxInstallSibling'] );
+        add_action( 'wp_ajax_wpmdr_activate_sibling', [CrossPromo::class, 'ajaxActivateSibling'] );
+        add_action( 'wp_ajax_wpmdr_dismiss_promo', [CrossPromo::class, 'ajaxDismissPromo'] );
         // Backward-compatible aliases for older builds.
         add_action( 'wp_ajax_load_options', [$ajax, 'loadOptions'] );
         add_action( 'wp_ajax_get_settings', [$ajax, 'getSettings'] );
