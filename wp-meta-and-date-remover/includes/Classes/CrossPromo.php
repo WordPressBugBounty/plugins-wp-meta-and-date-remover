@@ -17,6 +17,16 @@ class CrossPromo {
 	public const DISMISS_KEY  = 'wpmdr_cross_promo_dismissed';
 
 	/**
+	 * Show the Image Pilot card only on sites with at least this many images.
+	 */
+	public const MIN_IMAGES = 200;
+
+	/**
+	 * Transient holding the Media Library image count.
+	 */
+	public const COUNT_KEY = 'wpmdr_image_count';
+
+	/**
 	 * Strict allowlist catalog of sibling plugins promoted inside WPMDR.
 	 *
 	 * @return array<string, array<string, mixed>>
@@ -26,9 +36,9 @@ class CrossPromo {
 			'imagepilot'  => array(
 				'slug'        => 'imagepilot',
 				'name'        => 'Image Pilot',
-				'tagline'     => 'Safe Media Cleaner & Local Image Optimizer',
-				'description' => 'Reclaim gigabytes of wasted disk space safely with Quarantine, 1-click rollback, duplicate detection, and local GD/Imagick optimization.',
-				'highlights'  => array( '4-Layer Storage Audit', 'Protected Quarantine', '1-Click Rollback' ),
+				'tagline'     => 'Unused Media Cleanup',
+				'description' => 'Find unused and duplicate images in your Media Library. You can restore anything you quarantine until you delete it.',
+				'highlights'  => array( 'Unused Image Scan', 'Duplicate Finder', '1-Click Restore' ),
 				'icon'        => 'imagepilot',
 				'icon_url'    => WPMDR_URL . 'assets/img/promo-imagepilot.png',
 				'plugin_file' => 'imagepilot/imagepilot.php',
@@ -121,10 +131,41 @@ class CrossPromo {
 		$userId    = function_exists( 'get_current_user_id' ) ? (int) get_current_user_id() : 0;
 		$dismissed = $userId > 0 ? (bool) get_user_meta( $userId, self::DISMISS_KEY, true ) : false;
 
+		$plugins = self::getPluginsStatus();
+		$count   = 0;
+		foreach ( $plugins as $plugin ) {
+			if ( 'imagepilot' === $plugin['slug'] && 'active' !== $plugin['status'] && ! $dismissed ) {
+				$count = self::getImageCount();
+			}
+		}
+
 		return array(
-			'plugins'   => self::getPluginsStatus(),
-			'dismissed' => $dismissed,
+			'plugins'     => $plugins,
+			'dismissed'   => $dismissed,
+			'image_count' => $count >= self::MIN_IMAGES ? $count : 0,
 		);
+	}
+
+	/**
+	 * Count the images in the Media Library, cached for a day.
+	 *
+	 * @return int
+	 */
+	public static function getImageCount(): int {
+		$cached = get_transient( self::COUNT_KEY );
+		if ( false !== $cached ) {
+			return (int) $cached;
+		}
+
+		$count = 0;
+		foreach ( (array) wp_count_attachments( 'image' ) as $type => $number ) {
+			if ( 'trash' !== $type ) {
+				$count += (int) $number;
+			}
+		}
+
+		set_transient( self::COUNT_KEY, $count, DAY_IN_SECONDS );
+		return $count;
 	}
 
 	/**

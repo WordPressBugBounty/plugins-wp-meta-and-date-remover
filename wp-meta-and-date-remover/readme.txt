@@ -4,7 +4,7 @@ Tags: remove date, hide author, metadata, schema, byline
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.1
+Stable tag: 3.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,7 +55,7 @@ Take total control of every template, post type, and data layer — **upgrade di
 
 = More Free Zero-Bloat Plugins by the Same Author =
 
-* **[Image Pilot](https://wordpress.org/plugins/imagepilot/) — Safe Media Cleaner & Local Image Optimizer:** Reclaim gigabytes of wasted disk space safely with a 4-layer storage audit, protected Quarantine, 1-click rollback, duplicate detection, and local GD/Imagick optimization.
+* **[Image Pilot](https://wordpress.org/plugins/imagepilot/) — Unused Media Cleanup:** Find unused and duplicate images in your Media Library. You can restore anything you quarantine until you delete it.
 * **[SSLKit](https://wordpress.org/plugins/wp-free-ssl/) — Lightweight SSL Health, Force HTTPS & Security Headers:** Verify certificate expiry, fix mixed content, enable safe HTTP security headers, or generate free Let's Encrypt SSL with a 4-layer live audit.
 
 == Installation ==
@@ -101,6 +101,10 @@ Version 3.0 replaces the duplicate legacy meta box with a native Block Editor si
 3. Visual Picker Studio with live site preview and per-rule Everywhere or This page scoping.
 
 == Changelog ==
+
+= 3.1.2 =
+* Changed the plugin recommendation on the Overview screen: it now suggests only Image Pilot, only on sites with 200 or more images, and "No thanks" hides it for good.
+* SSLKit is now listed only under More Plugins.
 
 = 3.1.1 =
 * Fixed the Homepage, Archives, Categories & Tags, and Search Results switches: turning one off now keeps dates and authors there. Existing sites keep hiding dates on archives, categories, and search. If you had Homepage turned off, dates will now show there.
@@ -156,6 +160,9 @@ Version 3.0 replaces the duplicate legacy meta box with a native Block Editor si
 * Plugin redesign.
 
 == Upgrade Notice ==
+
+= 3.1.2 =
+A simpler plugin recommendation on the Overview screen. No changes to date or author removal.
 
 = 3.1.1 =
 Fixes the Homepage, Archives, Categories, and Search switches, SEOPress and AIOSEO date removal, and false "verified" audit results. If you had Homepage turned off, dates will now show there.
