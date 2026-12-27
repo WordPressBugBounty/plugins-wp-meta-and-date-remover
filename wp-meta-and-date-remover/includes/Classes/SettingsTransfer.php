@@ -29,6 +29,10 @@ class SettingsTransfer {
         $om = OptionsManager::getInstance();
         $cr = CSSRemover::getInstance();
         $defaults = $om->getFreshDefaults();
+        // A payload without this key predates the listing switch migration.
+        if ( !array_key_exists( 'listingTargetTypesOnly', $rawSettings ) ) {
+            $rawSettings = $om->migrateListingSwitches( $rawSettings );
+        }
         $sanitized = $om->sanitizeSettings( $rawSettings, $defaults );
         $handledProImport = false;
         if ( !$handledProImport ) {

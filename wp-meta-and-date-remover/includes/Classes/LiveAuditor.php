@@ -93,7 +93,16 @@ class LiveAuditor {
                 'seoSchema'    => $layer3,
                 'restApi'      => $layer4,
             ],
-            'overallStatus'     => ( $layer1['status'] === 'pass' && $layer2['status'] === 'pass' ? 'verified' : 'attention' ),
+            'overallStatus'     => ( !$fetchSucceeded ? 'unverified' : (( $layer1['status'] === 'pass' && $layer2['status'] === 'pass' ? 'verified' : 'attention' )) ),
+        ];
+    }
+
+    private function unverifiedLayer( string $title ) : array {
+        return [
+            'status' => 'warn',
+            'title'  => $title,
+            'detail' => 'This site could not load its own page, so open the page in a private window to check.',
+            'badge'  => 'Unverified',
         ];
     }
 
@@ -183,8 +192,11 @@ class LiveAuditor {
                 'badge'  => 'Off on Home',
             ];
         }
-        $hasStyleBlock = $fetchSucceeded && strpos( $html, 'id="wpmdr-css"' ) !== false;
-        if ( !empty( $options['removeByCSS'] ) && ($hasStyleBlock || !$fetchSucceeded) ) {
+        if ( !empty( $options['removeByCSS'] ) && !$fetchSucceeded ) {
+            return $this->unverifiedLayer( "Visible Theme Display ({$themeLabel})" );
+        }
+        $hasStyleBlock = strpos( $html, 'id="wpmdr-css"' ) !== false;
+        if ( !empty( $options['removeByCSS'] ) && $hasStyleBlock ) {
             $selectorCount = count( $autoSelectors );
             return [
                 'status' => 'pass',
@@ -224,6 +236,9 @@ class LiveAuditor {
                 'detail' => 'Turn on Homepage in Settings to strip <time> tags from homepage post loops.',
                 'badge'  => 'Off on Home',
             ];
+        }
+        if ( !empty( $options['removeByPHP'] ) && !$fetchSucceeded ) {
+            return $this->unverifiedLayer( 'HTML Source (<time> tags)' );
         }
         $hasAnyTimeTag = $fetchSucceeded && (bool) preg_match( '/<time\\b[^>]*>/i', $html );
         $htmlNoComments = ( $fetchSucceeded ? (string) preg_replace( '/<(?:div|span|footer)\\b[^>]*class=["\'][^"\']*\\b(?:wp-block-comment-date|comment-metadata|comment-meta)\\b[^"\']*["\'][^>]*>.*?<\\/(?:div|span|footer)>/is', '', $html ) : '' );

@@ -53,9 +53,10 @@ class OptionsManager
             'adminActivationNotice'                    => true,
             'visualRemoverCSS'                         => '',
             'visualRemoverClassMap'                    => array(),
-            'removeFromArchive'                        => false,
-            'removeFromCategory'                       => false,
-            'removeFromSearch'                         => false,
+            'removeFromArchive'                        => true,
+            'removeFromCategory'                       => true,
+            'removeFromSearch'                         => true,
+            'listingTargetTypesOnly'                   => true,
             'seopressSchemaRemoveDatePublished'        => false,
             'seopressSchemaRemoveDateModified'         => false,
             'aioseoSchemaRemoveDatePublished'          => false,
@@ -126,6 +127,25 @@ class OptionsManager
             $merged['visualRemoverClassMap'] = array();
         }
         return $merged;
+    }
+
+    /**
+     * Bring settings saved before the listing switches worked in line with what those sites
+     * actually did: dates were hidden in listings whatever the switches said.
+     * With every switch off only targeted post types were affected; with any on, all types were.
+     * Used by the one-time site migration and by imports of old exports.
+     */
+    public function migrateListingSwitches( array $settings ): array
+    {
+        $anyOn = false;
+        foreach ( array( 'removeFromArchive', 'removeFromCategory', 'removeFromSearch' ) as $key ) {
+            if ( isset( $settings[ $key ] ) && filter_var( $settings[ $key ], FILTER_VALIDATE_BOOLEAN ) ) {
+                $anyOn = true;
+            }
+            $settings[ $key ] = true;
+        }
+        $settings['listingTargetTypesOnly'] = ! $anyOn;
+        return $settings;
     }
 
     /**

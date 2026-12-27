@@ -29,6 +29,7 @@ class Activator
      */
     public static function activate()
     {
+        self::migrateListingSwitches();
         self::migrateLegacyOptions();
         self::setDefaults();
         update_option('wpmdr_plugin_version', WPMDR_VERSION);
@@ -45,11 +46,30 @@ class Activator
 
         self::$migrationChecked = true;
 
+        self::migrateListingSwitches();
+
         $storedVersion = get_option('wpmdr_plugin_version', '0');
         if (version_compare($storedVersion, WPMDR_VERSION, '<')) {
             self::migrateLegacyOptions();
             update_option('wpmdr_plugin_version', WPMDR_VERSION);
         }
+    }
+
+    /**
+     * One-time listing switch migration, independent of the plugin version.
+     * Runs before legacy option migration, whose fresh defaults need no transform.
+     */
+    private static function migrateListingSwitches()
+    {
+        if (get_option('wpmdr_listing_switches_migrated')) {
+            return;
+        }
+
+        $settings = get_option('wpmdr_settings');
+        if (is_array($settings)) {
+            update_option('wpmdr_settings', OptionsManager::getInstance()->migrateListingSwitches($settings));
+        }
+        update_option('wpmdr_listing_switches_migrated', 1);
     }
 
     /**

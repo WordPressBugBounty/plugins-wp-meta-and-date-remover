@@ -35,6 +35,7 @@ class HookRegistrar {
         // ── Front-end PHP removal ─────────────────────────────────────────────
         if ( !empty( $options['removeByPHPLegacy'] ) ) {
             add_action( 'loop_start', function () use($phpRemover) {
+                $phpRemover->resetFilter();
                 $phpRemover->removerFilter( 'php' );
             }, 10 );
         } else {
@@ -44,6 +45,10 @@ class HookRegistrar {
                     $phpRemover->removerFilter( 'php' );
                 }, 10 );
             }
+        }
+        // ── Listing CSS exemptions (must precede block template rendering) ────
+        if ( !is_admin() ) {
+            add_action( 'wp', [$phpRemover, 'prepareListingExemptions'] );
         }
         // ── Block Theme (FSE) server-side removal (WP 5.8–6.9+ Block Bindings) ─
         if ( !is_admin() ) {

@@ -12,7 +12,8 @@ namespace WPMDRMain\Classes;
  *  - All in One SEO / AIOSEO (schema + OpenGraph)
  *  - WooCommerce structured data
  *
- * All integrations honor per-post `wpmdr_override_mode === 'show'`.
+ * On singular views all integrations keep dates for posts with a per-post 'show'
+ * override, in an excluded category, or newer than the post-age rule.
  *
  * NOTE: `if ( wpmdr_fs()->is__premium_only() )` blocks stay inline for
  * Freemius's Free-ZIP static preprocessor.
@@ -59,7 +60,10 @@ class SeoIntegrations {
     }
 
     // ── Private helpers ───────────────────────────────────────────────────────
-    private function shouldSkipForPostOverride() : bool {
+    /**
+     * Singular posts that are exempt from removal: 'show' override, excluded category or post age.
+     */
+    private function shouldKeepDates() : bool {
         global $post;
         if ( !$post instanceof \WP_Post ) {
             return false;
@@ -67,15 +71,25 @@ class SeoIntegrations {
         if ( function_exists( 'is_singular' ) && !is_singular() ) {
             return false;
         }
-        return get_post_meta( $post->ID, 'wpmdr_override_mode', true ) === 'show';
+        if ( get_post_meta( $post->ID, 'wpmdr_override_mode', true ) === 'show' ) {
+            return true;
+        }
+        $options = OptionsManager::getInstance()->getOptions();
+        $php = PHPRemover::getInstance();
+        return !$php->isForcedHide( $post, $options ) && $php->isExemptByAgeOrCategory( $post, $options );
     }
 
-    private function registerConditionalFalseFilter( string $hook, bool $enabled ) : void {
+    /**
+     * Replace a filtered value with $replacement unless the post keeps its dates.
+     *
+     * @param mixed $replacement
+     */
+    private function registerConditionalFilter( string $hook, bool $enabled, $replacement = false ) : void {
         if ( !$enabled ) {
             return;
         }
-        add_filter( $hook, function ( $value ) {
-            return ( $this->shouldSkipForPostOverride() ? $value : false );
+        add_filter( $hook, function ( $value ) use($replacement) {
+            return ( $this->shouldKeepDates() ? $value : $replacement );
         } );
     }
 
@@ -89,7 +103,7 @@ class SeoIntegrations {
             if ( !is_array( $entity ) || !isset( $entity['@type'] ) ) {
                 continue;
             }
-            if ( in_array( $entity['@type'], $types, true ) ) {
+            if ( array_intersect( (array) $entity['@type'], $types ) ) {
                 if ( $removePublished ) {
                     unset($entities[$key]['datePublished']);
                 }

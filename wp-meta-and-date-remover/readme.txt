@@ -4,7 +4,7 @@ Tags: remove date, hide author, metadata, schema, byline
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,16 @@ Version 3.0 replaces the duplicate legacy meta box with a native Block Editor si
 
 == Changelog ==
 
+= 3.1.1 =
+* Fixed the Homepage, Archives, Categories & Tags, and Search Results switches: turning one off now keeps dates and authors there. Existing sites keep hiding dates on archives, categories, and search. If you had Homepage turned off, dates will now show there.
+* Fixed the Live Audit reporting "verified" when it could not load your page. It now says "Unverified".
+* Fixed extra empty date tags in some themes.
+* Pro: Fixed SEOPress date removal, and AIOSEO social date tags that were left in place. Added detection of AIOSEO Pro.
+* Pro: "Always Show" posts, excluded categories, and post age rules now also apply on the homepage, archives, and search results.
+* Pro: SEO schema removal now respects excluded categories and post age rules.
+* Pro: REST API date removal no longer affects the block editor.
+* Upgrade window now shows the price and the correct 7-day guarantee.
+
 = 3.1.0 =
 * Improved admin dashboard navigation and UI polish.
 * Performance and compatibility refinements for WordPress admin.
@@ -146,6 +156,9 @@ Version 3.0 replaces the duplicate legacy meta box with a native Block Editor si
 * Plugin redesign.
 
 == Upgrade Notice ==
+
+= 3.1.1 =
+Fixes the Homepage, Archives, Categories, and Search switches, SEOPress and AIOSEO date removal, and false "verified" audit results. If you had Homepage turned off, dates will now show there.
 
 = 3.0.0 =
 Major redesign with a much lighter admin UI, 4-Layer Live Verification Audit, Block Theme (FSE) support, Freemius SDK 2.13.5 security update, Pages unlocked free, and 1 free Visual Picker rule. Existing settings and per-post overrides are preserved automatically.

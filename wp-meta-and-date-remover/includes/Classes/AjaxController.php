@@ -26,6 +26,7 @@ class AjaxController {
         'removeFromArchive',
         'removeFromCategory',
         'removeFromSearch',
+        'listingTargetTypesOnly',
         'showDebugLogs'
     ];
 

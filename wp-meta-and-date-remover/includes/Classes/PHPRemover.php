@@ -18,6 +18,9 @@ class PHPRemover {
 
     private static $instance = null;
 
+    /** @var array<int, string[]> Post ID => CSS classes marking listing posts that keep date/author. */
+    private $keepClasses = [];
+
     public static function getInstance() : self {
         if ( self::$instance === null ) {
             self::$instance = new self();
@@ -43,6 +46,8 @@ class PHPRemover {
             add_filter( 'get_the_date', '__return_false' );
             add_filter( 'get_the_time', '__return_false' );
             add_filter( 'get_the_modified_date', '__return_false' );
+            add_filter( 'the_modified_time', '__return_false' );
+            add_filter( 'get_the_modified_time', '__return_false' );
         }
         if ( !empty( $options['removeAuthor'] ) && in_array( 'author', $contentTypes, true ) ) {
             add_filter( 'the_author', '__return_false' );
@@ -81,36 +86,13 @@ class PHPRemover {
         } else {
             return $blockContent;
         }
-        $isHome = is_home() || is_front_page();
-        $isArchive = is_archive();
-        $isTax = is_category() || is_tag() || is_tax();
-        $isSearch = is_search();
-        if ( $isHome ) {
-            return ( !empty( $options['removeFromHome'] ) ? '' : $blockContent );
-        }
-        if ( $isTax ) {
-            if ( !empty( $options['removeFromCategory'] ) ) {
-                return '';
-            }
-            if ( !$isArchive || empty( $options['removeFromArchive'] ) ) {
-                return $blockContent;
-            }
-        }
-        if ( $isArchive ) {
-            return ( !empty( $options['removeFromArchive'] ) ? '' : $blockContent );
-        }
-        if ( $isSearch ) {
-            return ( !empty( $options['removeFromSearch'] ) ? '' : $blockContent );
-        }
         $targetPost = $this->resolveBlockPost( $instance );
-        if ( !$targetPost ) {
-            return $blockContent;
+        if ( $targetPost ) {
+            $allowedTypes = $this->resolveContentTypes( $targetPost, $options );
+        } else {
+            $allowedTypes = ( $this->getListingSwitch( $options ) ? ['date', 'author'] : [] );
         }
-        $allowedTypes = $this->evaluatePostRules( $targetPost, $options, ['date', 'author'] );
-        if ( $allowedTypes === null || !in_array( $kind, $allowedTypes, true ) ) {
-            return $blockContent;
-        }
-        return '';
+        return ( in_array( $kind, $allowedTypes, true ) ? '' : $blockContent );
     }
 
     /**
@@ -124,6 +106,8 @@ class PHPRemover {
         remove_filter( 'get_the_date', '__return_false' );
         remove_filter( 'get_the_time', '__return_false' );
         remove_filter( 'get_the_modified_date', '__return_false' );
+        remove_filter( 'the_modified_time', '__return_false' );
+        remove_filter( 'get_the_modified_time', '__return_false' );
         remove_filter( 'the_author', '__return_false' );
         remove_filter( 'get_the_author', '__return_false' );
         remove_filter( 'get_the_author_display_name', '__return_false' );
@@ -137,56 +121,158 @@ class PHPRemover {
     public function removerFilter( string $type ) : void {
         $contentTypes = ['date', 'author'];
         $options = OptionsManager::getInstance()->getOptions();
-        $alreadyMatchedArchiveOrHome = false;
-        if ( (is_home() || is_front_page()) && !empty( $options['removeFromHome'] ) ) {
-            $this->applyRemover( $type, $contentTypes );
-            $alreadyMatchedArchiveOrHome = true;
-        }
-        if ( is_archive() && !empty( $options['removeFromArchive'] ) ) {
-            if ( !$alreadyMatchedArchiveOrHome || $type === 'php' ) {
-                $this->applyRemover( $type, $contentTypes );
-                $alreadyMatchedArchiveOrHome = true;
+        $listing = $this->getListingSwitch( $options );
+        // CSS is page-wide in listings: the switch decides, exempt posts are un-hidden by class.
+        if ( $listing !== null && $type === 'css' ) {
+            if ( $listing && !empty( $options['removeByCSS'] ) ) {
+                $this->prepareListingExemptions();
+                CSSRemover::getInstance()->removeWithCSS( $contentTypes, !empty( $this->keepClasses ) );
             }
+            return;
         }
-        if ( (is_category() || is_tag() || is_tax()) && !empty( $options['removeFromCategory'] ) ) {
-            if ( !$alreadyMatchedArchiveOrHome || $type === 'php' ) {
+        // The legacy loop_start hook runs once per loop, so listings can only follow the switch.
+        if ( $listing !== null && !empty( $options['removeByPHPLegacy'] ) ) {
+            if ( $listing ) {
                 $this->applyRemover( $type, $contentTypes );
-                $alreadyMatchedArchiveOrHome = true;
             }
-        }
-        if ( is_search() && !empty( $options['removeFromSearch'] ) ) {
-            if ( !$alreadyMatchedArchiveOrHome || $type === 'php' ) {
-                $this->applyRemover( $type, $contentTypes );
-                $alreadyMatchedArchiveOrHome = true;
-            }
-        }
-        if ( $alreadyMatchedArchiveOrHome && $type === 'css' ) {
             return;
         }
         global $post;
         if ( is_null( $post ) || !$post instanceof \WP_Post ) {
+            if ( $listing ) {
+                $this->applyRemover( $type, $contentTypes );
+                return;
+            }
             $this->logDebug( 'Invalid post to remove meta and date' );
             return;
         }
-        $filteredTypes = $this->evaluatePostRules( $post, $options, $contentTypes );
-        if ( $filteredTypes === null ) {
-            return;
+        $this->applyRemover( $type, $this->resolveContentTypes( $post, $options ) );
+    }
+
+    /**
+     * Mark the main-query posts that keep their date/author on a listing, so CSS can skip them.
+     * Hooked to 'wp' because block themes render posts before wp_head.
+     */
+    public function prepareListingExemptions() : void {
+        $this->keepClasses = [];
+        $options = OptionsManager::getInstance()->getOptions();
+        if ( !empty( $options['removeByCSS'] ) && $this->getListingSwitch( $options ) ) {
+            global $wp_query;
+            $posts = ( isset( $wp_query->posts ) && is_array( $wp_query->posts ) ? $wp_query->posts : [] );
+            foreach ( $posts as $listed ) {
+                if ( !$listed instanceof \WP_Post ) {
+                    continue;
+                }
+                $removed = $this->resolveContentTypes( $listed, $options );
+                foreach ( ['date', 'author'] as $kind ) {
+                    if ( !in_array( $kind, $removed, true ) ) {
+                        $this->keepClasses[$listed->ID][] = "wpmdr-keep-{$kind}";
+                    }
+                }
+            }
         }
-        $this->applyRemover( $type, $filteredTypes );
+        if ( !empty( $this->keepClasses ) ) {
+            add_filter(
+                'post_class',
+                [$this, 'addKeepClasses'],
+                10,
+                3
+            );
+        } else {
+            remove_filter( 'post_class', [$this, 'addKeepClasses'], 10 );
+        }
+    }
+
+    /**
+     * post_class filter callback (also used by get_post_class in block themes).
+     */
+    public function addKeepClasses( $classes, $class = '', $postId = 0 ) : array {
+        return array_merge( (array) $classes, $this->keepClasses[(int) $postId] ?? [] );
+    }
+
+    /**
+     * Whether the per-post override forces removal (Pro only).
+     */
+    public function isForcedHide( \WP_Post $post, array $options ) : bool {
+        return false;
+    }
+
+    /**
+     * Whether the post keeps its dates because of the post-age rule or an excluded category (Pro only).
+     */
+    public function isExemptByAgeOrCategory( \WP_Post $post, array $options ) : bool {
+        return false;
     }
 
     // ── Private helpers ───────────────────────────────────────────────────────
+    /**
+     * Listing switch for the current main query.
+     *
+     * @return bool|null Whether removal is switched on, or null when this is not a listing.
+     */
+    private function getListingSwitch( array $options ) : ?bool {
+        if ( is_home() || is_front_page() ) {
+            return !empty( $options['removeFromHome'] );
+        }
+        if ( is_category() || is_tag() || is_tax() ) {
+            return !empty( $options['removeFromCategory'] ) || !empty( $options['removeFromArchive'] );
+        }
+        if ( is_archive() ) {
+            return !empty( $options['removeFromArchive'] );
+        }
+        if ( is_search() ) {
+            return !empty( $options['removeFromSearch'] );
+        }
+        return null;
+    }
+
+    /**
+     * Content types to remove for a post in the current request.
+     * Shared by the classic PHP path, the block path and the listing CSS exemptions.
+     *
+     * @return string[]
+     */
+    private function resolveContentTypes( \WP_Post $post, array $options ) : array {
+        $listing = $this->getListingSwitch( $options );
+        if ( $listing === false && !$this->isForcedHide( $post, $options ) ) {
+            return [];
+        }
+        $checkPostType = true;
+        if ( $listing ) {
+            // The homepage (blog or static page) follows its switch whatever the post type.
+            $checkPostType = !empty( $options['listingTargetTypesOnly'] ) && !is_front_page() && !is_home();
+        }
+        return $this->evaluatePostRules(
+            $post,
+            $options,
+            ['date', 'author'],
+            $checkPostType
+        ) ?? [];
+    }
+
     /**
      * Evaluate per-post overrides, post-age rule, category exclusions, and target post types.
      *
      * @param \WP_Post $post
      * @param array    $options
      * @param string[] $contentTypes
+     * @param bool     $checkPostType Whether the target post-type rule applies.
      * @return string[]|null Filtered content types to remove, or null if this post should be skipped.
      */
-    private function evaluatePostRules( \WP_Post $post, array $options, array $contentTypes ) : ?array {
+    private function evaluatePostRules(
+        \WP_Post $post,
+        array $options,
+        array $contentTypes,
+        bool $checkPostType = true
+    ) : ?array {
         $forcedHide = false;
         if ( !$forcedHide ) {
+            if ( $this->isExemptByAgeOrCategory( $post, $options ) ) {
+                return null;
+            }
+            if ( !$checkPostType ) {
+                return array_values( $contentTypes );
+            }
             // Target post-type check: Free allows 'post' & 'page'; Pro allows any configured CPT.
             $postType = get_post_type( $post );
             $targetTypes = ( isset( $options['targetPostTypes'] ) && is_array( $options['targetPostTypes'] ) ? $options['targetPostTypes'] : ['post'] );

@@ -329,7 +329,7 @@ class ThemeDetector
         if (PluginEnvironment::isAnyActive(array('wp-seopress/seopress.php', 'wp-seopress-pro/seopress-pro.php'))) {
             $detected[] = array('slug' => 'seopress', 'name' => 'SEOPress');
         }
-        if (PluginEnvironment::isAnyActive(array('all-in-one-seo-pack/all_in_one_seo_pack.php', 'aioseo/aioseo.php'))) {
+        if (PluginEnvironment::isAnyActive(array('all-in-one-seo-pack/all_in_one_seo_pack.php', 'all-in-one-seo-pack-pro/all_in_one_seo_pack.php', 'aioseo/aioseo.php'))) {
             $detected[] = array('slug' => 'aioseo', 'name' => 'All in One SEO');
         }
         if (PluginEnvironment::isAnyActive(array('woocommerce/woocommerce.php'))) {
@@ -479,9 +479,10 @@ class ThemeDetector
      *
      * @param bool $includeDate
      * @param bool $includeAuthor
+     * @param bool $keepExempt Skip elements inside .wpmdr-keep-date / .wpmdr-keep-author posts.
      * @return string
      */
-    public function getAutoDetectedCSS(bool $includeDate = true, bool $includeAuthor = true)
+    public function getAutoDetectedCSS(bool $includeDate = true, bool $includeAuthor = true, bool $keepExempt = false)
     {
         $allSelectors = $this->getFilteredAutoSelectors($includeDate, $includeAuthor);
 
@@ -493,11 +494,40 @@ class ThemeDetector
         foreach ($allSelectors as $selector) {
             $selector = trim($selector);
             if (!empty($selector)) {
+                if ($keepExempt) {
+                    $selector = $this->excludeKeptPosts($selector);
+                }
                 $css .= "{$selector}{display:none !important;}\n";
             }
         }
 
         return $css;
+    }
+
+    /**
+     * Narrow a selector so it does not match inside posts that keep their date/author.
+     * Container selectors (in neither the date nor author group) respect both.
+     */
+    private function excludeKeptPosts(string $selector): string
+    {
+        $theme    = $this->getCategorizedThemeSelectors();
+        $builder  = $this->getCategorizedBuilderSelectors();
+        $isDate   = in_array($selector, array_merge($theme['date'], $builder['date']), true);
+        $isAuthor = in_array($selector, array_merge($theme['author'], $builder['author']), true);
+
+        $not = '';
+        if ($isDate || !$isAuthor) {
+            $not .= ':not(.wpmdr-keep-date *)';
+        }
+        if ($isAuthor || !$isDate) {
+            $not .= ':not(.wpmdr-keep-author *)';
+        }
+
+        // :not() must come before a trailing pseudo-element.
+        if (preg_match('/(::[a-z-]+(\([^)]*\))?|:(before|after|first-line|first-letter))$/i', $selector, $match)) {
+            return substr($selector, 0, -strlen($match[0])) . $not . $match[0];
+        }
+        return $selector . $not;
     }
 
     /**

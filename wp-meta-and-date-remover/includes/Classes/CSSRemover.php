@@ -33,8 +33,9 @@ class CSSRemover {
      * Hooked to wp_head via PHPRemover::removerFilter('css').
      *
      * @param array|null $contentTypes Subset of ['date','author']; null uses global options.
+     * @param bool       $keepExempt   Skip posts marked wpmdr-keep-date / wpmdr-keep-author.
      */
-    public function removeWithCSS( ?array $contentTypes = null ) : void {
+    public function removeWithCSS( ?array $contentTypes = null, bool $keepExempt = false ) : void {
         $options = OptionsManager::getInstance()->getOptions();
         if ( empty( $options['removeByCSS'] ) ) {
             return;
@@ -51,7 +52,7 @@ class CSSRemover {
         // Auto-apply categorized theme & builder selectors (zero manual copy/paste needed).
         $autoCss = '';
         if ( class_exists( ThemeDetector::class ) ) {
-            $autoCss = ThemeDetector::getInstance()->getAutoDetectedCSS( $includeDate, $includeAuthor );
+            $autoCss = ThemeDetector::getInstance()->getAutoDetectedCSS( $includeDate, $includeAuthor, $keepExempt );
         }
         $userCss = ( isset( $options['cssCode'] ) ? (string) $options['cssCode'] : '' );
         $css = trim( $autoCss . "\n" . $this->sanitizeCSS( $userCss ) );

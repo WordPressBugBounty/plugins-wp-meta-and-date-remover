@@ -6,7 +6,7 @@
  * Description: Remove post dates, hide author names, and strip schema timestamps across classic themes, Block Themes (FSE), page builders, SEO plugins, and the REST API.
  * Author: Prasad Kirpekar
  * Author URI: https://profiles.wordpress.org/prasadkirpekar/
- * Version: 3.1.0
+ * Version: 3.1.1
  * Text Domain: wp-meta-and-date-remover
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +16,7 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 define( 'WPMDR_URL', plugin_dir_url( __FILE__ ) );
 define( 'WPMDR_DIR', plugin_dir_path( __FILE__ ) );
-define( 'WPMDR_VERSION', '3.1.0' );
+define( 'WPMDR_VERSION', '3.1.1' );
 if ( function_exists( 'wpmdr_fs' ) ) {
     wpmdr_fs()->set_basename( false, __FILE__ );
 } else {
